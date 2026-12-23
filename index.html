@@ -1,0 +1,1011 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShelfWise Dashboard (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#1F5BF0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBE7FF',
+        'light-on-primary-container': '#0B308A',
+        'light-secondary': '#3B6CE8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2EAFF',
+        'light-on-secondary-container': '#1A3E99',
+        'light-tertiary': '#4D668A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCE6F7',
+        'light-on-tertiary-container': '#1F3352',
+        'light-error': '#C92A2A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFE3E3',
+        'light-on-error-container': '#8C1616',
+        'light-background': '#E9EEF7',
+        'light-on-background': '#0E1525',
+        'light-surface': '#E9EEF7',
+        'light-surface-dim': '#DCE3F0',
+        'light-surface-bright': '#F7F9FD',
+        'light-surface-container-lowest': '#F2F6FC',
+        'light-surface-container-low': '#EBF0F9',
+        'light-surface-container': '#E3E9F4',
+        'light-surface-container-high': '#DBE2F0',
+        'light-surface-container-highest': '#D2DBE9',
+        'light-on-surface': '#0E1525',
+        'light-surface-variant': '#E0E6F2',
+        'light-on-surface-variant': '#55627A',
+        'light-outline': '#8A96AD',
+        'light-outline-variant': '#CFD8E8',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#93B4FF',
+        'dark-primary': '#F58A1F',
+        'dark-on-primary': '#1A0E04',
+        'dark-primary-container': '#4A2B0E',
+        'dark-on-primary-container': '#FFCC99',
+        'dark-secondary': '#F5B041',
+        'dark-on-secondary': '#1F1405',
+        'dark-secondary-container': '#3B2B14',
+        'dark-on-secondary-container': '#FFE0A8',
+        'dark-tertiary': '#D99B78',
+        'dark-on-tertiary': '#24140B',
+        'dark-tertiary-container': '#3D271C',
+        'dark-on-tertiary-container': '#F7D6C4',
+        'dark-error': '#FF8A80',
+        'dark-on-error': '#450905',
+        'dark-error-container': '#5C1814',
+        'dark-on-error-container': '#FFD6D2',
+        'dark-background': '#120F0D',
+        'dark-on-background': '#F7F4F0',
+        'dark-surface': '#120F0D',
+        'dark-surface-dim': '#0E0C0A',
+        'dark-surface-bright': '#2E2824',
+        'dark-surface-container-lowest': '#191512',
+        'dark-surface-container-low': '#211C18',
+        'dark-surface-container': '#2A2420',
+        'dark-surface-container-high': '#352E29',
+        'dark-surface-container-highest': '#403832',
+        'dark-on-surface': '#F7F4F0',
+        'dark-surface-variant': '#3E3630',
+        'dark-on-surface-variant': '#B8AFA8',
+        'dark-outline': '#7A7068',
+        'dark-outline-variant': '#3E3630',
+        'dark-inverse-surface': '#F7F4F0',
+        'dark-inverse-on-surface': '#191512',
+        'dark-inverse-primary': '#C8640A',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    select option { background-color: #191512; color: #F7F4F0; }
+    .glass-bg {
+      background-color: #120F0D;
+      background-image:
+        radial-gradient(circle 460px at 16% 12%, rgba(245, 138, 31, 0.18) 0%, transparent 70%),
+        radial-gradient(circle 380px at 86% 80%, rgba(217, 107, 8, 0.14) 0%, transparent 72%);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(42, 36, 32, 0.72), rgba(26, 22, 19, 0.64));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-tile {
+      background: rgba(46, 40, 35, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .glass-inset {
+      background-color: rgba(20, 16, 14, 0.68) !important;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .glass-btn-primary {
+      background: linear-gradient(90deg, #F58A1F 0%, #FF9F38 100%);
+      box-shadow: 0 10px 24px -6px rgba(245, 138, 31, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="glass-bg text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Shell -->
+    <header class="bg-dark-surface-container-low/80 backdrop-blur-md border-b border-white/10 sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-sm glass-btn-primary text-dark-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">local_library</span>
+          </span>
+          <div>
+            <span class="font-headline text-headline-sm text-dark-on-surface block" data-design-text-token="headline-sm">ShelfWise LMS</span>
+            <span id="role-subtitle" class="font-body text-body-sm text-dark-on-surface-variant block" data-design-text-token="body-sm">Librarian Workspace</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav aria-label="Primary workspace navigation" class="max-w-full">
+          <div role="tablist" aria-label="Workspace views" class="flex flex-wrap items-center gap-gutter-xs">
+            <button role="tab" id="nav-tab-dashboard" aria-selected="true" aria-controls="panel-dashboard" onclick="switchMainTab(&#39;dashboard&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full glass-tile text-dark-primary border border-white/15 font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </button>
+            <button role="tab" id="nav-tab-books" aria-selected="false" aria-controls="panel-books" onclick="switchMainTab(&#39;books&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Books</span>
+            </button>
+            <button role="tab" id="nav-tab-members" aria-selected="false" aria-controls="panel-members" onclick="switchMainTab(&#39;members&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Members</span>
+            </button>
+            <button role="tab" id="nav-tab-loans" aria-selected="false" aria-controls="panel-loans" onclick="switchMainTab(&#39;loans&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-lg">Loans</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Role Switcher & Session -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center p-gutter-xs rounded-full glass-inset border border-white/10" role="group" aria-label="Role switcher">
+            <button id="role-btn-librarian" type="button" onclick="switchRole(&#39;librarian&#39;)" class="px-gutter-sm py-gutter-xs rounded-full glass-btn-primary text-dark-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Librarian</span>
+            </button>
+            <button id="role-btn-member" type="button" onclick="switchRole(&#39;member&#39;)" class="px-gutter-sm py-gutter-xs rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Member</span>
+            </button>
+          </div>
+          <span class="font-mono text-mono-sm text-dark-primary" id="active-user-badge" data-design-text-token="mono-sm">admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- PANEL: DASHBOARD -->
+      <section id="panel-dashboard" role="tabpanel" aria-labelledby="nav-tab-dashboard" class="flex flex-col gap-gutter-lg">
+        <!-- Page Title & Primary Action -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 id="dash-heading" class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Circulation overview</h1>
+            <p id="dash-subheading" class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+              Live inventory, active 14-day loans, and overdue fines at TZS 500/day.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm" data-librarian-only>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="switchMainTab(&#39;books&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full glass-btn-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Issue Book</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Strip (Librarian) -->
+        <div id="kpi-librarian" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Total book titles</h2>
+              <span class="material-symbols-outlined text-dark-secondary text-headline-sm" aria-hidden="true">menu_book</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">148</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">368 of 412 copies available</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Active loans</h2>
+              <span class="material-symbols-outlined text-dark-primary text-headline-sm" aria-hidden="true">swap_horiz</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">44</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Across 62 registered members</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Overdue loans</h2>
+              <span class="material-symbols-outlined text-dark-error text-headline-sm" aria-hidden="true">schedule</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-dark-error tabular-nums" data-design-text-token="headline-lg">4</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Action needed on return</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Pending fines</h2>
+              <span class="material-symbols-outlined text-dark-secondary text-headline-sm" aria-hidden="true">payments</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-md text-dark-primary tabular-nums" data-design-text-token="headline-md">TZS 12,500</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Computed at TZS 500/day</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- KPI Strip (Member) -->
+        <div id="kpi-member" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">My borrowing limit</h2>
+              <span class="material-symbols-outlined text-dark-secondary text-headline-sm" aria-hidden="true">book</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">3 / 5</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">2 slots remaining</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Overdue items</h2>
+              <span class="material-symbols-outlined text-dark-error text-headline-sm" aria-hidden="true">warning</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-dark-error tabular-nums" data-design-text-token="headline-lg">1</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">7 days past due date</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full glass-card border border-white/15 rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Current fine due</h2>
+              <span class="material-symbols-outlined text-dark-secondary text-headline-sm" aria-hidden="true">payments</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-md text-dark-error tabular-nums" data-design-text-token="headline-md">TZS 3,500</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Return at desk to clear</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Asymmetric Split: Priority Ledger (left) + Quick Issue / Rules (right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Left 2 Columns: Overdue / Active Priority Table -->
+          <div class="lg:col-span-2 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 id="priority-table-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Overdue loans requiring return</h2>
+              <button type="button" onclick="switchMainTab(&#39;loans&#39;)" class="font-label text-label-md text-dark-primary hover:underline">
+                <span data-design-text-token="label-md">View all loans</span>
+              </button>
+            </div>
+
+            <div class="w-full overflow-x-auto glass-card border border-white/15 rounded">
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-dark-surface-container/60 border-b border-white/10">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">
+                        <span data-design-text-token="label-md">Book title</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant" data-librarian-only>
+                        <span data-design-text-token="label-md">Member</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant">
+                        <span data-design-text-token="label-md">Due date</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right">
+                        <span data-design-text-token="label-md">Fine</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right" data-librarian-only>
+                        <span data-design-text-token="label-md">Action</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/10">
+                    <tr class="hover:bg-dark-surface-container-low/60 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface">
+                        <span data-design-text-token="body-md">Things Fall Apart</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant" data-librarian-only>
+                        <span data-design-text-token="body-md">Mussa Issack (MEM-001)</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-error tabular-nums">
+                        <span data-design-text-token="mono-sm">2026-12-14</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-error tabular-nums text-right">
+                        <span data-design-text-token="mono-md">TZS 3,500</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+                        <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm glass-tile border border-white/15 text-dark-primary font-label text-label-md hover:border-dark-primary">
+                          <span data-design-text-token="label-md">Return Book</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-low/60 transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface">
+                        <span data-design-text-token="body-md">The River Between</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant" data-librarian-only>
+                        <span data-design-text-token="body-md">Amina Hassan (MEM-002)</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-error tabular-nums">
+                        <span data-design-text-token="mono-sm">2026-12-15</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-error tabular-nums text-right">
+                        <span data-design-text-token="mono-md">TZS 3,000</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+                        <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm glass-tile border border-white/15 text-dark-primary font-label text-label-md hover:border-dark-primary">
+                          <span data-design-text-token="label-md">Return Book</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-dark-surface-container-low/60 transition-colors duration-state-change" data-librarian-only>
+                      <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface">
+                        <span data-design-text-token="body-md">Introduction to Algorithms</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant">
+                        <span data-design-text-token="body-md">John Mwangi (MEM-003)</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-error tabular-nums">
+                        <span data-design-text-token="mono-sm">2026-12-16</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-error tabular-nums text-right">
+                        <span data-design-text-token="mono-md">TZS 2,500</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-md text-right">
+                        <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm glass-tile border border-white/15 text-dark-primary font-label text-label-md hover:border-dark-primary">
+                          <span data-design-text-token="label-md">Return Book</span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Issue Card (Librarian) or Member Rules Card (Member) -->
+          <div class="flex flex-col gap-gutter-md">
+            <article data-librarian-only data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card border border-white/15 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Quick issue loan</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">14-day period · Max 5 books per member</p>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Member</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded-sm glass-inset text-dark-on-surface font-body text-body-md border border-white/10 focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                    <option>Mussa Issack (MEM-001 · 3/5 loans)</option>
+                    <option>Amina Hassan (MEM-002 · 2/5 loans)</option>
+                    <option>Neema Joseph (MEM-004 · 1/5 loans)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Book title</span>
+                  <select class="w-full px-gutter-md py-gutter-sm rounded-sm glass-inset text-dark-on-surface font-body text-body-md border border-white/10 focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                    <option>Atomic Habits (5 / 6 available)</option>
+                    <option>Kiswahili Grammar (3 / 4 available)</option>
+                    <option>Physics for Scientists (2 / 5 available)</option>
+                  </select>
+                </label>
+              </div>
+              <footer class="pt-gutter-sm border-t border-white/10 flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">Due: 2027-01-04</span>
+                <button type="button" class="px-gutter-md py-gutter-sm rounded-full glass-btn-primary text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Issue Book</span>
+                </button>
+              </footer>
+            </article>
+
+            <article id="member-rules-card" hidden class="glass-card border border-white/15 rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Borrowing rules</h2>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-dark-primary text-body-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Maximum 5 active books at once</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-dark-primary text-body-lg" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-md">Standard 14-day borrowing period</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-dark-secondary text-body-lg" aria-hidden="true">payments</span>
+                  <span data-design-text-token="body-md">Overdue fine: TZS 500 per day</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: BOOKS -->
+      <section id="panel-books" role="tabpanel" aria-labelledby="nav-tab-books" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Book catalog</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Search by title, author, category, or ISBN.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-dark-on-surface-variant text-body-lg pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search catalog..." class="pl-10 pr-gutter-md py-gutter-sm rounded-sm glass-inset text-dark-on-surface font-body text-body-md border border-white/10 placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+            </div>
+            <button data-librarian-only type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full glass-btn-primary text-dark-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add New Book</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto glass-card border border-white/15 rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-dark-surface-container/60 border-b border-white/10">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Title &amp; Author</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">ISBN</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Category</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Copies</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right" data-librarian-only><span data-design-text-token="label-md">Action</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr class="hover:bg-dark-surface-container-low/60">
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="font-label text-label-lg text-dark-on-surface block" data-design-text-token="label-lg">Things Fall Apart</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant block" data-design-text-token="body-sm">Chinua Achebe</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">978-0385474542</span></td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant"><span data-design-text-token="body-md">Literature</span></td>
+                <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4 / 6 available</span></td>
+                <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+                  <button type="button" class="px-gutter-sm py-gutter-xs rounded-full glass-btn-primary text-dark-on-primary font-label text-label-md"><span data-design-text-token="label-md">Issue</span></button>
+                </td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low/60">
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="font-label text-label-lg text-dark-on-surface block" data-design-text-token="label-lg">Introduction to Algorithms</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant block" data-design-text-token="body-sm">Thomas H. Cormen</span>
+                </td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">978-0262046305</span></td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant"><span data-design-text-token="body-md">Computer Science</span></td>
+                <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1 / 4 available</span></td>
+                <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+                  <button type="button" class="px-gutter-sm py-gutter-xs rounded-full glass-btn-primary text-dark-on-primary font-label text-label-md"><span data-design-text-token="label-md">Issue</span></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL: MEMBERS -->
+      <section id="panel-members" role="tabpanel" aria-labelledby="nav-tab-members" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Registered members</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Borrowing limit is capped at 5 active books per member.</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full glass-btn-primary text-dark-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Register Member</span>
+          </button>
+        </div>
+
+        <div class="w-full overflow-x-auto glass-card border border-white/15 rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-dark-surface-container/60 border-b border-white/10">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Code</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Member name</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Active loans</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr class="hover:bg-dark-surface-container-low/60">
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-secondary"><span data-design-text-token="mono-sm">MEM-001</span></td>
+                <td class="px-gutter-md py-gutter-md font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Mussa Issack</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-on-surface tabular-nums"><span data-design-text-token="mono-md">3 / 5</span></td>
+                <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low/60">
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-secondary"><span data-design-text-token="mono-sm">MEM-002</span></td>
+                <td class="px-gutter-md py-gutter-md font-label text-label-lg text-dark-on-surface"><span data-design-text-token="label-lg">Amina Hassan</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-on-surface tabular-nums"><span data-design-text-token="mono-md">2 / 5</span></td>
+                <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL: LOANS -->
+      <section id="panel-loans" role="tabpanel" aria-labelledby="nav-tab-loans" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Loan ledger</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Track active, overdue, and returned loans with automatic TZS fine calculation.</p>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs p-gutter-xs glass-inset border border-white/10 rounded-full">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full glass-tile text-dark-primary border border-white/15 font-label text-label-md"><span data-design-text-token="label-md">All</span></button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full text-dark-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Active</span></button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full text-dark-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Overdue</span></button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full text-dark-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Returned</span></button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto glass-card border border-white/15 rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-dark-surface-container/60 border-b border-white/10">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Book</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant" data-librarian-only><span data-design-text-token="label-md">Member</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Due date</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right"><span data-design-text-token="label-md">Fine</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr class="hover:bg-dark-surface-container-low/60">
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface"><span data-design-text-token="body-md">Things Fall Apart</span></td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant" data-librarian-only><span data-design-text-token="body-md">Mussa Issack</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-error tabular-nums"><span data-design-text-token="mono-sm">2026-12-14</span></td>
+                <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Overdue</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-error tabular-nums text-right"><span data-design-text-token="mono-md">TZS 3,500</span></td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low/60">
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface"><span data-design-text-token="body-md">Atomic Habits</span></td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant" data-librarian-only><span data-design-text-token="body-md">Mussa Issack</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">2026-12-28</span></td>
+                <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-on-surface-variant tabular-nums text-right"><span data-design-text-token="mono-md">TZS 0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  let currentUser = null;
+  let currentRole = 'librarian';
+  let currentTab = 'dashboard';
+  let loansFilter = 'all';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  async function api(url, opts = {}) {
+    const res = await fetch(url, Object.assign({ cache: 'no-store' }, opts));
+    if (res.status === 401) { window.location.href = '/'; throw new Error('Unauthorized'); }
+    return res;
+  }
+
+  function switchMainTab(tab) {
+    currentTab = tab;
+    ['dashboard', 'books', 'members', 'loans'].forEach(t => {
+      const btn = document.getElementById('nav-tab-' + t);
+      const panel = document.getElementById('panel-' + t);
+      if (!btn || !panel) return;
+      const active = (t === tab);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      panel.hidden = !active;
+      if (active) {
+        btn.classList.add('glass-tile', 'text-dark-primary', 'border', 'border-white/15');
+        btn.classList.remove('text-dark-on-surface-variant');
+      } else {
+        btn.classList.remove('glass-tile', 'text-dark-primary', 'border', 'border-white/15');
+        btn.classList.add('text-dark-on-surface-variant');
+      }
+    });
+    if (tab === 'dashboard') loadDashboard();
+    if (tab === 'books') loadBooks();
+    if (tab === 'members') loadMembers();
+    if (tab === 'loans') loadLoans();
+  }
+
+  function applyRoleVisibility(isLib) {
+    const kl = document.getElementById('kpi-librarian');
+    const km = document.getElementById('kpi-member');
+    const mr = document.getElementById('member-rules-card');
+    const nm = document.getElementById('nav-tab-members');
+    if (kl) kl.hidden = !isLib;
+    if (km) km.hidden = isLib;
+    if (mr) mr.hidden = isLib;
+    if (nm) nm.hidden = !isLib;
+    $$('[data-librarian-only]').forEach(el => { el.hidden = !isLib; });
+  }
+
+  function setKpi(containerId, labelSubstr, value, sub) {
+    $$(`#${containerId} article`).forEach(card => {
+      const h2 = card.querySelector('h2');
+      if (h2 && h2.textContent.toLowerCase().includes(labelSubstr.toLowerCase())) {
+        const ps = card.querySelectorAll('p');
+        if (ps[0]) ps[0].textContent = value;
+        if (ps[1] && sub !== undefined) ps[1].textContent = sub;
+      }
+    });
+  }
+
+  function badgeClass(status) {
+    if (status === 'overdue') return 'bg-dark-error-container text-dark-on-error-container';
+    if (status === 'active') return 'bg-success-container text-on-success-container';
+    return 'bg-dark-surface-container-high text-dark-on-surface-variant';
+  }
+
+  function overdueRow(l, isLib) {
+    const fine = (l.fine_tzs || 0).toLocaleString();
+    return `
+      <tr class="hover:bg-dark-surface-container-low/60 transition-colors duration-state-change">
+        <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface">${l.book_title}</td>
+        <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant" data-librarian-only>${l.member_name || ''} ${l.member_code ? '(' + l.member_code + ')' : ''}</td>
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-sm ${l.status === 'overdue' ? 'text-dark-error' : 'text-dark-on-surface-variant'} tabular-nums">${l.due_date}</td>
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-md ${l.status === 'overdue' ? 'text-dark-error' : 'text-dark-on-surface-variant'} tabular-nums text-right">TZS ${fine}</td>
+        <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+          ${l.status !== 'returned' ? `<button onclick="returnLoan(${l.id})" class="px-gutter-sm py-gutter-xs rounded-sm glass-tile border border-white/15 text-dark-primary font-label text-label-md hover:border-dark-primary">Return Book</button>` : ''}
+        </td>
+      </tr>`;
+  }
+
+  function loanRow(l, isLib) {
+    const fine = (l.fine_tzs || 0).toLocaleString();
+    const statusText = l.status.charAt(0).toUpperCase() + l.status.slice(1);
+    return `
+      <tr class="hover:bg-dark-surface-container-low/60">
+        <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface">${l.book_title}</td>
+        <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant" data-librarian-only>${l.member_name || ''}</td>
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-sm ${l.status === 'overdue' ? 'text-dark-error' : 'text-dark-on-surface-variant'} tabular-nums">${l.due_date}</td>
+        <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${badgeClass(l.status)} font-label text-label-sm">${statusText}</span></td>
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-md ${l.status === 'overdue' ? 'text-dark-error' : 'text-dark-on-surface-variant'} tabular-nums text-right">TZS ${fine}</td>
+        <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+          ${l.status !== 'returned' ? `<button onclick="returnLoan(${l.id})" class="px-gutter-sm py-gutter-xs rounded-sm glass-tile border border-white/15 text-dark-primary font-label text-label-md hover:border-dark-primary">Return</button>` : ''}
+        </td>
+      </tr>`;
+  }
+
+  async function loadMe() {
+    const res = await api('/api/me');
+    const data = await res.json();
+    if (!data.authenticated) { window.location.href = '/'; return false; }
+
+    currentUser = data.user;
+    currentRole = data.user.role;
+    const isLib = currentRole === 'librarian';
+
+    const badgeEl = document.getElementById('active-user-badge');
+    if (badgeEl) {
+      badgeEl.textContent = currentUser.username;
+      badgeEl.classList.add('cursor-pointer');
+      badgeEl.title = 'Click to logout';
+      badgeEl.onclick = async () => {
+        await fetch('/api/logout', { method: 'POST' });
+        window.location.href = '/';
+      };
+    }
+
+    const subtitle = document.getElementById('role-subtitle');
+    if (subtitle) subtitle.textContent = isLib ? 'Librarian Workspace' : `Member Portal · ${currentUser.member_code || ''}`;
+
+    const heading = document.getElementById('dash-heading');
+    const sub = document.getElementById('dash-subheading');
+    if (heading) heading.textContent = isLib ? 'Circulation overview' : 'My library summary';
+    if (sub) sub.textContent = isLib
+      ? 'Live inventory, active 14-day loans, and overdue fines at TZS 500/day.'
+      : `Welcome back, ${currentUser.name || currentUser.username}. View your borrowed books and due dates.`;
+
+    const pt = document.getElementById('priority-table-title');
+    if (pt) pt.textContent = isLib ? 'Overdue loans requiring return' : 'My borrowed books';
+
+    $$('[aria-label="Role switcher"]').forEach(el => { el.style.display = 'none'; });
+    applyRoleVisibility(isLib);
+    return true;
+  }
+
+  async function loadDashboard() {
+    const res = await api('/api/dashboard');
+    const data = await res.json();
+    const isLib = data.role === 'librarian';
+
+    if (isLib) {
+      const s = data.stats;
+      setKpi('kpi-librarian', 'Total book titles', s.total_titles, `${s.available_copies} of ${s.total_copies} copies available`);
+      setKpi('kpi-librarian', 'Active loans', s.active_loans, `Across ${s.total_members} registered members`);
+      setKpi('kpi-librarian', 'Overdue loans', s.overdue_loans, 'Action needed on return');
+      setKpi('kpi-librarian', 'Pending fines', `TZS ${s.total_fines_tzs.toLocaleString()}`, 'Computed at TZS 500/day');
+    } else {
+      const s = data.stats;
+      setKpi('kpi-member', 'My borrowing limit', `${s.active_loans} / ${s.max_loans}`, `${Math.max(0, s.max_loans - s.active_loans)} slots remaining`);
+      setKpi('kpi-member', 'Overdue items', s.overdue_loans, s.overdue_loans > 0 ? 'Check due dates' : 'All good');
+      setKpi('kpi-member', 'Current fine due', `TZS ${s.fine_due_tzs.toLocaleString()}`, 'Return at desk to clear');
+    }
+
+    const tbody = document.querySelector('#panel-dashboard table tbody');
+    if (tbody) {
+      const list = isLib ? (data.overdue || []) : ((data.loans || []).filter(l => l.status !== 'returned'));
+      tbody.innerHTML = list.length
+        ? list.map(l => overdueRow(l, isLib)).join('')
+        : `<tr><td colspan="5" class="px-gutter-md py-gutter-md text-dark-on-surface-variant">No borrowed books</td></tr>`;
+    }
+
+    applyRoleVisibility(isLib);
+    await populateQuickIssue(isLib);
+  }
+
+  async function populateQuickIssue(isLib) {
+    if (!isLib) return;
+    const card = $$('#panel-dashboard article').find(a => a.querySelector('h2')?.textContent.includes('Quick issue'));
+    if (!card) return;
+    const selects = card.querySelectorAll('select');
+    if (selects.length < 2) return;
+
+    const members = (await (await api('/api/members')).json()).members || [];
+    selects[0].innerHTML = members.map(m =>
+      `<option value="${m.id}">${m.name} (${m.member_code} · ${m.active_loans}/${m.max_loans} loans)</option>`
+    ).join('');
+
+    const books = (await (await api('/api/books')).json()).books || [];
+    const avail = books.filter(b => b.available_copies > 0);
+    selects[1].innerHTML = avail.map(b =>
+      `<option value="${b.id}">${b.title} (${b.available_copies}/${b.total_copies} available)</option>`
+    ).join('');
+
+    const btn = $$('button', card).find(b => b.textContent.includes('Issue Book'));
+    if (btn) btn.onclick = async () => {
+      const member_id = Number(selects[0].value);
+      const book_id = Number(selects[1].value);
+      if (!member_id || !book_id) return;
+      const res = await api(`/api/books/${book_id}/issue`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ member_id })
+      });
+      const d = await res.json();
+      if (!res.ok || !d.ok) { alert(d.error || 'Issue failed'); return; }
+      alert('Issued! Due ' + d.due_date);
+      loadDashboard();
+      if (currentTab === 'books') loadBooks();
+      if (currentTab === 'loans') loadLoans();
+    };
+  }
+
+  async function loadBooks() {
+    const q = (document.querySelector('#panel-books input[type="search"]')?.value || '').trim();
+    const books = (await (await api('/api/books?q=' + encodeURIComponent(q))).json()).books || [];
+    const tbody = document.querySelector('#panel-books table tbody');
+    if (!tbody) return;
+    const isLib = currentRole === 'librarian';
+
+    tbody.innerHTML = books.map(b => `
+      <tr class="hover:bg-dark-surface-container-low/60">
+        <td class="px-gutter-md py-gutter-md">
+          <span class="font-label text-label-lg text-dark-on-surface block">${b.title}</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant block">${b.author}</span>
+        </td>
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">${b.isbn}</td>
+        <td class="px-gutter-md py-gutter-md font-body text-body-md text-dark-on-surface-variant">${b.category}</td>
+        <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${b.available_copies > 0 ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'} font-mono text-mono-sm tabular-nums">${b.available_copies} / ${b.total_copies} available</span></td>
+        <td class="px-gutter-md py-gutter-md text-right" data-librarian-only>
+          <button onclick="issueBookPrompt(${b.id})" class="px-gutter-sm py-gutter-xs rounded-full glass-btn-primary text-dark-on-primary font-label text-label-md">Issue</button>
+        </td>
+      </tr>`).join('') || `<tr><td colspan="5" class="px-gutter-md py-gutter-md text-dark-on-surface-variant">No books found</td></tr>`;
+
+    applyRoleVisibility(isLib);
+  }
+
+  async function loadMembers() {
+    if (currentRole !== 'librarian') return;
+    const members = (await (await api('/api/members')).json()).members || [];
+    const tbody = document.querySelector('#panel-members table tbody');
+    if (!tbody) return;
+
+    tbody.innerHTML = members.map(m => `
+      <tr class="hover:bg-dark-surface-container-low/60">
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-dark-secondary">${m.member_code}</td>
+        <td class="px-gutter-md py-gutter-md font-label text-label-lg text-dark-on-surface">${m.name}</td>
+        <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-dark-on-surface tabular-nums">${m.active_loans} / ${m.max_loans}</td>
+        <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${m.status === 'active' ? 'bg-success-container text-on-success-container' : 'bg-dark-error-container text-dark-on-error-container'} font-label text-label-sm">${m.status}</span></td>
+      </tr>`).join('') || `<tr><td colspan="4" class="px-gutter-md py-gutter-md text-dark-on-surface-variant">No members</td></tr>`;
+  }
+
+  async function loadLoans() {
+    const loans = (await (await api('/api/loans?status=' + loansFilter)).json()).loans || [];
+    const tbody = document.querySelector('#panel-loans table tbody');
+    if (!tbody) return;
+    const isLib = currentRole === 'librarian';
+
+    tbody.innerHTML = loans.map(l => loanRow(l, isLib)).join('')
+      || `<tr><td colspan="6" class="px-gutter-md py-gutter-md text-dark-on-surface-variant">No loans</td></tr>`;
+
+    applyRoleVisibility(isLib);
+  }
+
+  window.switchMainTab = switchMainTab;
+  window.switchRole = function () {};
+
+  window.returnLoan = async function (id) {
+    if (!confirm('Return this book?')) return;
+    const res = await api(`/api/loans/${id}/return`, { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok || !data.ok) { alert(data.error || 'Return failed'); return; }
+    alert(`Returned. Fine: TZS ${(data.fine_tzs || 0).toLocaleString()}`);
+    loadDashboard();
+    if (currentTab === 'loans') loadLoans();
+  };
+
+  window.issueBookPrompt = async function (bookId) {
+    const code = prompt('Enter member code (e.g. MEM-001):');
+    if (!code) return;
+    const members = (await (await api('/api/members?q=' + encodeURIComponent(code.trim()))).json()).members || [];
+    const m = members.find(x => x.member_code.toLowerCase() === code.trim().toLowerCase());
+    if (!m) { alert('Member not found'); return; }
+    const res = await api(`/api/books/${bookId}/issue`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ member_id: m.id })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) { alert(data.error || 'Issue failed'); return; }
+    alert('Issued! Due ' + data.due_date);
+    loadBooks();
+    loadDashboard();
+  };
+
+  async function addBookPrompt() {
+    const title = prompt('Book title'); if (!title) return;
+    const author = prompt('Author'); if (!author) return;
+    const isbn = prompt('ISBN'); if (!isbn) return;
+    const category = prompt('Category', 'General') || 'General';
+    const total = Number(prompt('Total copies', '1') || 1);
+    const res = await api('/api/books', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, author, isbn, category, total_copies: total })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) { alert(data.error || 'Failed'); return; }
+    loadBooks(); loadDashboard();
+  }
+
+  async function addMemberPrompt() {
+    const name = prompt('Full name'); if (!name) return;
+    const code = prompt('Member code', 'MEM-005'); if (!code) return;
+    const email = prompt('Email') || '';
+    const phone = prompt('Phone') || '';
+    const res = await api('/api/members', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, member_code: code, email, phone })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) { alert(data.error || 'Failed'); return; }
+    alert('Member added. Login username: ' + data.username + ' / student123');
+    loadMembers(); loadDashboard();
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const ok = await loadMe();
+    if (!ok) return;
+
+    $$('[aria-label="Role switcher"]').forEach(el => { el.style.display = 'none'; });
+
+    const addBookBtn = $$('button').find(b => b.textContent.includes('Add New Book'));
+    if (addBookBtn) addBookBtn.onclick = addBookPrompt;
+
+    const addMemberBtn = $$('button').find(b => b.textContent.includes('Register Member'));
+    if (addMemberBtn) addMemberBtn.onclick = addMemberPrompt;
+
+    const bookSearch = document.querySelector('#panel-books input[type="search"]');
+    if (bookSearch) {
+      let t;
+      bookSearch.addEventListener('input', () => { clearTimeout(t); t = setTimeout(loadBooks, 200); });
+    }
+
+    const filterContainer = document.querySelector('#panel-loans .inline-flex.items-center.gap-gutter-xs.p-gutter-xs');
+    if (filterContainer) {
+      const btns = filterContainer.querySelectorAll('button');
+      btns.forEach(btn => {
+        const label = btn.textContent.trim().toLowerCase();
+        if (['all', 'active', 'overdue', 'returned'].includes(label)) {
+          btn.onclick = () => {
+            loansFilter = label;
+            btns.forEach(b => {
+              b.classList.remove('glass-tile', 'text-dark-primary', 'border', 'border-white/15');
+              b.classList.add('text-dark-on-surface-variant');
+            });
+            btn.classList.add('glass-tile', 'text-dark-primary', 'border', 'border-white/15');
+            btn.classList.remove('text-dark-on-surface-variant');
+            loadLoans();
+          };
+        }
+      });
+    }
+
+    const loansTheadRow = document.querySelector('#panel-loans table thead tr');
+    if (loansTheadRow && !loansTheadRow.querySelector('[data-action-header]')) {
+      const th = document.createElement('th');
+      th.setAttribute('data-action-header', '');
+      th.setAttribute('data-librarian-only', '');
+      th.className = 'px-gutter-md py-gutter-sm font-label text-label-md text-dark-on-surface-variant text-right';
+      th.innerHTML = '<span data-design-text-token="label-md">Action</span>';
+      loansTheadRow.appendChild(th);
+    }
+
+    switchMainTab(currentRole === 'librarian' ? 'dashboard' : 'dashboard');
+  });
+})();
+</script>
+
+</body></html>
